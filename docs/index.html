@@ -7,75 +7,127 @@
 <meta name="description" content="SCEN scans your code, keys, certificates and servers for quantum-vulnerable cryptography, ranks what to fix first and writes a CycloneDX CBOM. Free and open source, by BuildON Inc.">
 <meta property="og:title" content="SCEN: quantum-readiness scanner">
 <meta property="og:description" content="Find quantum-vulnerable cryptography before the 2030 federal deadline. Free on GitHub.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b21b6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#070712">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
-:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc;--accent:#5b21b6;--accent-soft:#f3e8ff;--good:#047857;--bad:#b91c1c}
+:root{
+  --bg:#070712;--bg2:#0d0d1f;--ink:#ecebff;--muted:#9a9cba;--line:rgba(255,255,255,.09);
+  --glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.07);
+  --violet:#8b5cf6;--cyan:#22d3ee;--red:#ff4d6d;--amber:#fbbf24;--green:#34d399;
+}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:800;letter-spacing:.12em;font-size:20px;color:var(--ink)}.logo span{color:var(--accent)}
-.links{display:flex;gap:24px;align-items:center}.links a{color:var(--ink);font-size:15px}.links a.btn-primary{color:#fff}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--accent);cursor:pointer;transition:transform .1s}
-.btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn-primary{background:var(--accent);color:#fff}.btn-ghost{background:#fff;color:var(--accent)}
-.btn-sm{padding:8px 14px;font-size:14px}
-@media(max-width:760px){.links a:not(.btn){display:none}}
-header.hero{padding:80px 0 56px;background:linear-gradient(180deg,#faf5ff 0%,#fff 100%)}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
-.eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:16px}
-h1{font-size:clamp(36px,5vw,56px);line-height:1.08;margin:0 0 20px;letter-spacing:-.02em}
-.lead{font-size:19px;color:#334155;margin:0 0 28px;max-width:560px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}.note{color:var(--muted);font-size:14px;margin-top:14px}
-.term{background:#0b1020;color:#e2e8f0;border-radius:14px;padding:20px 22px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 20px 50px -20px rgba(91,33,182,.45);overflow-x:auto;white-space:nowrap}
-@media(max-width:640px){.term{font-size:11.5px;padding:16px}}
-.term .p{color:#a78bfa}.term .c{color:#f87171}.term .h{color:#fb923c}.term .m{color:#facc15}.term .g{color:#34d399}.term .d{color:#94a3b8}
-section{padding:72px 0}section.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-h2{font-size:clamp(28px,3.5vw,38px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:18px;margin:0 0 40px;max-width:720px}
-.deadlines{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:860px){.deadlines{grid-template-columns:1fr}}
-.dl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-.dl .yr{font-size:34px;font-weight:800;color:var(--accent);line-height:1}.dl p{margin:10px 0 8px}.dl a{font-size:13px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-@media(max-width:860px){.steps{grid-template-columns:1fr}}
-.step{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
-.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:12px}
-.step h3{margin:0 0 8px;font-size:19px}.step p{margin:0;color:#475569}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#f1f5f9;padding:2px 6px;border-radius:6px}
-.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:860px){.finds{grid-template-columns:1fr}}
-.find{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.find h3{margin:0 0 6px;font-size:17px}.find p{margin:0;color:#475569;font-size:15px}
-.report{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-@media(max-width:860px){.report{grid-template-columns:1fr}}
-.report ul{padding-left:20px}.report li{margin:8px 0}
-.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 30px -15px rgba(15,23,42,.25)}
-.shot .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
-.shot .bar i{width:10px;height:10px;border-radius:50%;background:#cbd5e1;display:block}
-.shot .body{padding:18px}.score{font-size:52px;font-weight:800;color:var(--bad);line-height:1}
-.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.mini div{border:1px solid var(--line);border-radius:8px;text-align:center;padding:8px;font-size:12px;color:var(--muted)}
-.mini b{display:block;font-size:20px}
-.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:9px 0;font-size:13px}
-.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase}
-.crit{background:#fee2e2;color:var(--bad)}.high{background:#ffedd5;color:#c2410c}.med{background:#fef9c3;color:#a16207}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:960px){.plans{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.plans{grid-template-columns:1fr}}
-.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
-.plan.featured{border:2px solid var(--accent);box-shadow:0 18px 40px -22px rgba(91,33,182,.55)}
-.plan h3{margin:0;font-size:18px}.plan .who{color:var(--muted);font-size:14px;margin:4px 0 16px}
-.price{font-size:38px;font-weight:800;line-height:1}.price small{font-size:15px;font-weight:500;color:var(--muted)}
-.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}.plan li{padding:6px 0 6px 26px;position:relative;font-size:15px}
-.plan li:before{content:"";position:absolute;left:4px;top:12px;width:12px;height:7px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
-.badge{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
-.plan .btn{text-align:center}
-.paynote{margin-top:28px;background:#fff;border:1px dashed var(--accent);border-radius:14px;padding:18px 22px;color:#334155}
-.faq{max-width:820px}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px}.faq p{color:#475569;margin:10px 0 0}
-footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:#c4b5fd;text-decoration:none}a:hover{color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative}
+.grad{background:linear-gradient(100deg,#c4b5fd 0%,var(--violet) 35%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,7,18,.55);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;letter-spacing:.16em;font-size:20px;color:#fff}.logo span{color:var(--violet)}
+.links{display:flex;gap:26px;align-items:center}.links a{color:#cfd0e6;font-size:15px}.links a:hover{color:#fff}
+@media(max-width:780px){.links a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;color:#fff;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--violet),#6d28d9);box-shadow:0 10px 30px -8px rgba(139,92,246,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(139,92,246,.9),inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
+.btn-ghost{background:var(--glass);border-color:rgba(255,255,255,.16)}.btn-ghost:hover{background:var(--glass2);transform:translateY(-2px);color:#fff}
+.btn-sm{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+#lattice{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 70% 45%,rgba(139,92,246,.22),transparent 70%),radial-gradient(40% 40% at 15% 80%,rgba(34,211,238,.10),transparent 70%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero-text{position:relative;z-index:2;max-width:600px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);color:#d8ccff;font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(40px,6.2vw,74px);line-height:1.02;margin:0 0 22px;letter-spacing:-.035em;font-weight:800}
+.lead{font-size:19px;color:#c7c8df;margin:0 0 32px;max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:14px;margin-top:16px}
+.legend{position:absolute;right:24px;bottom:96px;z-index:2;display:flex;gap:16px;font-size:13px;color:var(--muted);background:rgba(7,7,18,.55);border:1px solid var(--line);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media(max-width:900px){.legend{display:none}.hero-text{background:rgba(7,7,18,.35);padding:8px 0}}
+/* sections */
+section{padding:110px 0;position:relative}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08;margin:0 0 16px;letter-spacing:-.025em;font-weight:800}
+.sub{color:var(--muted);font-size:18px;margin:0 0 50px;max-width:700px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:12px}
+/* 3D card system */
+.scene{perspective:1100px}
+.card3d{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:28px;transform-style:preserve-3d;transition:transform .25s ease-out,box-shadow .3s,border-color .3s;will-change:transform;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.card3d:hover{border-color:rgba(139,92,246,.45);box-shadow:0 40px 80px -30px rgba(139,92,246,.35)}
+.card3d .lift{transform:translateZ(38px)}.card3d .lift2{transform:translateZ(60px)}
+.card3d:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.18),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card3d:hover:after{opacity:1}
+/* reveal */
+.reveal{opacity:0;transform:perspective(1000px) rotateX(22deg) translateY(60px) scale(.96);transform-origin:50% 100%;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* deadlines */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:880px){.grid3{grid-template-columns:1fr}}
+.yr{font-size:56px;font-weight:850;line-height:1;letter-spacing:-.03em}
+.dl p{color:#c7c8df;margin:14px 0 10px}.dl a{font-size:13px}
+/* terminal */
+.termwrap{perspective:1400px;margin-top:10px}
+.term{background:linear-gradient(180deg,#0b0b1d,#06060f);border:1px solid rgba(139,92,246,.35);border-radius:18px;padding:0;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6d6ee;transform:rotateX(14deg) rotateY(-10deg);transform-style:preserve-3d;box-shadow:0 60px 120px -40px rgba(139,92,246,.6),0 0 0 1px rgba(255,255,255,.03);transition:transform .6s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.termwrap:hover .term{transform:rotateX(4deg) rotateY(-3deg)}
+.term .bar{display:flex;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a2a44}.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:22px 24px;white-space:pre;overflow-x:auto;min-height:340px}
+.t-p{color:#a78bfa}.t-c{color:var(--red)}.t-h{color:#fb923c}.t-m{color:var(--amber)}.t-g{color:var(--green)}.t-d{color:#7d7f9e}
+@media(max-width:640px){.term{font-size:11.5px;transform:none}.term pre{padding:16px;min-height:300px}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:880px){.steps{grid-template-columns:1fr}}
+.num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;background:linear-gradient(135deg,var(--violet),var(--cyan));box-shadow:0 12px 30px -8px rgba(139,92,246,.8);margin-bottom:18px}
+.card3d h3{margin:0 0 8px;font-size:20px;letter-spacing:-.01em}.card3d p{margin:0;color:#c0c1d8}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.25);padding:2px 7px;border-radius:7px;color:#e4dcff;word-break:break-all}
+/* finds */
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3)}
+.ico svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.8}
+/* report */
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.ticks{list-style:none;padding:0;margin:0 0 28px}.ticks li{padding:9px 0 9px 32px;position:relative;color:#d5d6ea}
+.ticks li:before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--violet),var(--cyan))}
+.ticks li:after{content:"";position:absolute;left:5px;top:18px;width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.stack{position:relative;height:440px;perspective:1300px}
+.sheet{position:absolute;inset:0;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,#141430,#0a0a18);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sheet.s3{transform:translate3d(46px,-36px,-160px) rotateY(-18deg) rotateX(8deg);opacity:.45}
+.sheet.s2{transform:translate3d(24px,-18px,-80px) rotateY(-18deg) rotateX(8deg);opacity:.7}
+.sheet.s1{transform:rotateY(-18deg) rotateX(8deg);padding:24px;box-shadow:0 50px 100px -40px rgba(139,92,246,.55)}
+.stack:hover .s1{transform:rotateY(-6deg) rotateX(3deg)}.stack:hover .s2{transform:translate3d(40px,-30px,-110px) rotateY(-6deg) rotateX(3deg)}.stack:hover .s3{transform:translate3d(80px,-60px,-220px) rotateY(-6deg) rotateX(3deg)}
+.score{font-size:64px;font-weight:850;line-height:1;color:var(--red);text-shadow:0 0 30px rgba(255,77,109,.5)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.mini div{border:1px solid var(--line);border-radius:10px;text-align:center;padding:9px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.03)}
+.mini b{display:block;font-size:22px}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:13px;color:#d0d1e6}
+.pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.crit{background:rgba(255,77,109,.18);color:#ff8fa3}.high{background:rgba(251,146,60,.18);color:#fdba74}.med{background:rgba(251,191,36,.16);color:#fcd34d}
+@media(max-width:640px){.stack{height:400px}.sheet.s1{transform:none}.sheet.s2,.sheet.s3{display:none}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:980px){.plans{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column}
+.plan.featured{border-color:rgba(139,92,246,.7);background:linear-gradient(160deg,rgba(139,92,246,.2),rgba(255,255,255,.02));box-shadow:0 40px 90px -30px rgba(139,92,246,.55)}
+.tag{position:absolute;top:-12px;right:22px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(135deg,var(--violet),var(--cyan));padding:5px 11px;border-radius:999px}
+.plan h3{margin:0;font-size:19px}.who{color:var(--muted);font-size:14px;margin:4px 0 18px}
+.price{font-size:44px;font-weight:850;line-height:1;letter-spacing:-.03em}.price small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}.plan li{padding:7px 0 7px 26px;position:relative;font-size:15px;color:#d5d6ea}
+.plan li:before{content:"";position:absolute;left:3px;top:13px;width:12px;height:7px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;color:#d8ccff;background:rgba(139,92,246,.22);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;text-transform:uppercase;letter-spacing:.04em}
+.plan .btn{justify-content:center}
+.paynote{margin-top:30px;border:1px dashed rgba(139,92,246,.5);border-radius:16px;padding:18px 22px;color:#c7c8df;background:rgba(139,92,246,.06)}
+/* faq */
+.faq{max-width:840px}.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:650;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--violet);font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}.faq p{color:#c0c1d8;margin:12px 0 0}
+footer{padding:44px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* floating background orbs for depth */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:-1}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.term,.sheet{transition:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 
@@ -87,163 +139,359 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div></nav>
 
-<header class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="eyebrow">Post-quantum readiness, by BuildON</span>
-    <h1>Find the encryption quantum computers will break.</h1>
-    <p class="lead">SCEN scans your code, keys, certificates and servers, ranks what to fix first, and writes the cryptography inventory your customers and auditors will ask for.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/Julibal/scen">Get it free on GitHub</a>
-      <a class="btn btn-ghost" href="#pricing">See plans</a>
+<header class="hero">
+  <canvas id="lattice" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Post-quantum readiness, by BuildON</span>
+      <h1>Find the encryption <span class="grad">quantum computers</span> will break.</h1>
+      <p class="lead">SCEN scans your code, keys, certificates and servers, ranks what to fix first, and writes the cryptography inventory your customers and auditors will ask for.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Julibal/scen">Get it free on GitHub &rarr;</a>
+        <a class="btn btn-ghost" href="#pricing">See plans</a>
+      </div>
+      <p class="note">Open source &middot; runs on your machine &middot; your code never leaves your network</p>
     </div>
-    <p class="note">Open source &middot; runs on your machine &middot; your code never leaves your network</p>
   </div>
-  <div class="term" aria-label="Example terminal output">
-<span class="p">$</span> scen scan ./payments-api --tls api.example.com<br><br>
-SCEN quantum-readiness scan &nbsp;|&nbsp; 1,284 files scanned<br><br>
-&nbsp; Readiness score: <span class="c">31/100</span><br><br>
-&nbsp; <span class="c">CRITICAL</span> &nbsp;2 &nbsp;&nbsp;<span class="h">HIGH</span> &nbsp;11 &nbsp;&nbsp;<span class="m">MEDIUM</span> &nbsp;17 &nbsp;&nbsp;<span class="g">INFO</span> &nbsp;1<br><br>
-&nbsp; Fix first:<br>
-&nbsp;&nbsp; - <span class="c">critical</span> &nbsp;RSA &nbsp;src/legacy/keys.py:41 <span class="d">(1024-bit key)</span><br>
-&nbsp;&nbsp; - <span class="h">high</span> &nbsp;ECDH &nbsp;api.example.com:443 <span class="d">(no ML-KEM)</span><br>
-&nbsp;&nbsp; - <span class="h">high</span> &nbsp;RSA &nbsp;services/auth/token.ts:18<br><br>
-&nbsp; Reports written:<br>
-&nbsp;&nbsp; <span class="d">scen-report.html &nbsp;scen-cbom.json</span>
-  </div>
-</div></header>
+  <div class="legend"><span><i style="background:var(--red);box-shadow:0 0 10px var(--red)"></i>Quantum-vulnerable</span><span><i style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></i>Scanned and fixed</span></div>
+</header>
 
-<section class="alt"><div class="wrap">
-  <h2>The deadline is now written into law.</h2>
-  <p class="sub">Quantum computers will break RSA and elliptic-curve encryption. Governments have set dates to move off them, and the first step is knowing where they are used.</p>
-  <div class="deadlines">
-    <div class="dl"><div class="yr">2030</div><p>US federal contractors must comply with NIST's post-quantum cryptography standards, under a June 2026 executive order.</p><a href="https://www.networkworld.com/article/4190064/aggressive-federal-pqe-timeline-prompts-warnings-for-enterprises.html" rel="noopener">Source: Network World</a></div>
-    <div class="dl"><div class="yr">2031</div><p>The US government's own deadline for high-value systems, moved forward from 2035.</p><a href="https://www.sectigo.com/blog/us-government-pqc-deadline-2031-quantum-cryptography-migration" rel="noopener">Source: Sectigo</a></div>
-    <div class="dl"><div class="yr">12&ndash;24 mo</div><p>How long discovery alone takes at a large enterprise. Starting the inventory late means missing the date.</p><a href="https://www.encryptionconsulting.com/?p=92063" rel="noopener">Source: Encryption Consulting</a></div>
+<section style="padding-top:40px"><div class="wrap">
+  <div class="kicker reveal">Why now</div>
+  <h2 class="reveal">The deadline is now <span class="grad">written into law.</span></h2>
+  <p class="sub reveal">Quantum computers will break RSA and elliptic-curve encryption. Governments have set dates to move off them, and the first step is knowing where they are used.</p>
+  <div class="grid3 scene">
+    <div class="card3d tilt dl reveal"><div class="yr grad lift">2030</div><p class="lift">US federal contractors must comply with NIST's post-quantum cryptography standards, under a June 2026 executive order.</p><a class="lift" href="https://www.networkworld.com/article/4190064/aggressive-federal-pqe-timeline-prompts-warnings-for-enterprises.html" rel="noopener">Source: Network World</a></div>
+    <div class="card3d tilt dl reveal"><div class="yr grad lift">2031</div><p class="lift">The US government's own deadline for high-value systems, moved forward from 2035.</p><a class="lift" href="https://www.sectigo.com/blog/us-government-pqc-deadline-2031-quantum-cryptography-migration" rel="noopener">Source: Sectigo</a></div>
+    <div class="card3d tilt dl reveal"><div class="yr grad lift">12&ndash;24 mo</div><p class="lift">How long discovery alone takes at a large enterprise. Starting the inventory late means missing the date.</p><a class="lift" href="https://www.encryptionconsulting.com/?p=92063" rel="noopener">Source: Encryption Consulting</a></div>
   </div>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <h2>One command. Three outputs.</h2>
-  <p class="sub">No sign-up, no upload, no dependencies beyond Python.</p>
-  <div class="steps">
-    <div class="step"><h3>Install</h3><p><code>pip install git+https://github.com/Julibal/scen</code></p></div>
-    <div class="step"><h3>Scan</h3><p><code>scen scan .</code> checks your project. Add <code>--tls yourdomain.com</code> to check a live server too.</p></div>
-    <div class="step"><h3>Fix</h3><p>Open the report, start with what's critical, and share the CycloneDX CBOM with your customers and auditors.</p></div>
-  </div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <h2>What SCEN finds</h2>
-  <p class="sub">Every finding comes with why it matters and how to fix it, mapped to NIST's new standards: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).</p>
-  <div class="finds">
-    <div class="find"><h3>Code in 10 languages</h3><p>Python, JavaScript/TypeScript, Java, Go, C/C++, Rust, C#, PHP, Ruby and Swift, across the common crypto libraries.</p></div>
-    <div class="find"><h3>Keys and certificates</h3><p>RSA and elliptic-curve keys, key sizes, certificate algorithms and expiry. Private keys left in a project are flagged as critical.</p></div>
-    <div class="find"><h3>Live servers</h3><p>TLS version, cipher suite, key exchange and the server certificate, checked over the network.</p></div>
-    <div class="find"><h3>Configuration</h3><p>nginx and Apache cipher lists, old TLS versions, SSH algorithms and JWT signing algorithms.</p></div>
-    <div class="find"><h3>Weak today, not just tomorrow</h3><p>MD5, SHA-1, Triple DES, RC4 and short RSA keys that are already unsafe before any quantum computer.</p></div>
-    <div class="find"><h3>What's already safe</h3><p>ML-KEM, ML-DSA, SLH-DSA and hybrid X25519MLKEM768 are reported too, so you see your progress.</p></div>
-  </div>
-</div></section>
-
-<section id="report"><div class="wrap report">
+<section id="how"><div class="wrap split">
   <div>
-    <h2>A report your team can act on</h2>
-    <p class="sub" style="margin-bottom:16px">Not a wall of warnings. A ranked list with the reason and the fix for each item.</p>
-    <ul>
+    <div class="kicker reveal">How it works</div>
+    <h2 class="reveal">One command.<br><span class="grad">Three outputs.</span></h2>
+    <p class="sub reveal" style="margin-bottom:30px">No sign-up, no upload, no dependencies beyond Python.</p>
+    <div class="steps scene" style="grid-template-columns:1fr">
+      <div class="card3d tilt reveal"><div class="num lift2">1</div><h3 class="lift">Install</h3><p class="lift"><code>pip install git+https://github.com/Julibal/scen</code></p></div>
+      <div class="card3d tilt reveal"><div class="num lift2">2</div><h3 class="lift">Scan</h3><p class="lift"><code>scen scan .</code> checks your project. Add <code>--tls yourdomain.com</code> to check a live server too.</p></div>
+      <div class="card3d tilt reveal"><div class="num lift2">3</div><h3 class="lift">Fix</h3><p class="lift">Open the report, start with what's critical, and share the CycloneDX CBOM with customers and auditors.</p></div>
+    </div>
+  </div>
+  <div class="termwrap reveal">
+    <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre id="typed"></pre></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker reveal">Coverage</div>
+  <h2 class="reveal">What SCEN finds</h2>
+  <p class="sub reveal">Every finding comes with why it matters and how to fix it, mapped to NIST's new standards: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).</p>
+  <div class="grid3 scene">
+    <div class="card3d tilt reveal"><div class="ico lift2"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3 class="lift">Code in 10 languages</h3><p class="lift">Python, JavaScript/TypeScript, Java, Go, C/C++, Rust, C#, PHP, Ruby and Swift, across the common crypto libraries.</p></div>
+    <div class="card3d tilt reveal"><div class="ico lift2"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></div><h3 class="lift">Keys and certificates</h3><p class="lift">RSA and elliptic-curve keys, key sizes, certificate algorithms and expiry. Private keys left in a project are flagged as critical.</p></div>
+    <div class="card3d tilt reveal"><div class="ico lift2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div><h3 class="lift">Live servers</h3><p class="lift">TLS version, cipher suite, key exchange and the server certificate, checked over the network.</p></div>
+    <div class="card3d tilt reveal"><div class="ico lift2"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3 class="lift">Configuration</h3><p class="lift">nginx and Apache cipher lists, old TLS versions, SSH algorithms and JWT signing algorithms.</p></div>
+    <div class="card3d tilt reveal"><div class="ico lift2"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3 class="lift">Weak today, not just tomorrow</h3><p class="lift">MD5, SHA-1, Triple DES, RC4 and short RSA keys that are already unsafe before any quantum computer.</p></div>
+    <div class="card3d tilt reveal"><div class="ico lift2"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3 class="lift">What's already safe</h3><p class="lift">ML-KEM, ML-DSA, SLH-DSA and hybrid X25519MLKEM768 are reported too, so you see your progress.</p></div>
+  </div>
+</div></section>
+
+<section id="report"><div class="wrap split">
+  <div>
+    <div class="kicker reveal">The report</div>
+    <h2 class="reveal">A report your team <span class="grad">can act on</span></h2>
+    <p class="sub reveal" style="margin-bottom:24px">Not a wall of warnings. A ranked list with the reason and the fix for each item.</p>
+    <ul class="ticks reveal">
       <li><b>Readiness score</b> from 0 to 100, so progress is easy to track.</li>
       <li><b>Fix-first list</b> sorted by risk: private keys and data that can be harvested now come first.</li>
       <li><b>CycloneDX 1.6 CBOM</b>, the open standard format for cryptography inventories.</li>
       <li><b>CI-ready:</b> fail a build when new high-risk cryptography appears, with our GitHub Action.</li>
     </ul>
-    <p><a class="btn btn-ghost" href="sample-report.html">Open a sample report</a></p>
+    <a class="btn btn-ghost reveal" href="sample-report.html">Open a sample report &rarr;</a>
   </div>
-  <div class="shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body">
-    <div style="font-size:13px;color:var(--muted)">Readiness score</div><div class="score">31</div>
-    <div class="mini"><div><b style="color:var(--bad)">2</b>critical</div><div><b style="color:#c2410c">11</b>high</div><div><b style="color:#a16207">17</b>medium</div><div><b style="color:var(--good)">1</b>safe</div></div>
-    <div class="row"><span><span class="pill crit">critical</span> RSA-1024</span><span style="color:var(--muted)">src/legacy/keys.py:41</span></div>
-    <div class="row"><span><span class="pill high">high</span> ECDH, no ML-KEM</span><span style="color:var(--muted)">api.example.com:443</span></div>
-    <div class="row"><span><span class="pill high">high</span> RSA key pair</span><span style="color:var(--muted)">auth/token.ts:18</span></div>
-    <div class="row"><span><span class="pill med">medium</span> ECDSA signature</span><span style="color:var(--muted)">signer/Sign.java:22</span></div>
-  </div></div>
-</div></section>
-
-<section id="pricing" class="alt"><div class="wrap">
-  <h2>Plans for every size of business</h2>
-  <p class="sub">Start free. Upgrade when you need history, automation and a report you can hand to your federal customer.</p>
-  <div class="plans">
-    <div class="plan">
-      <h3>Free</h3><div class="who">Developers and open-source projects</div>
-      <div class="price">$0</div>
-      <ul><li>Open-source scanner</li><li>HTML report and CycloneDX CBOM</li><li>GitHub Action for CI</li><li>Community support on GitHub</li></ul>
-      <a class="btn btn-ghost" href="https://github.com/Julibal/scen">Get it on GitHub</a>
-    </div>
-    <div class="plan">
-      <h3>Small business</h3><div class="who">Up to 10 repositories</div>
-      <div class="price">$199<small>/month</small></div>
-      <ul><li>Everything in Free</li><li>Hosted dashboard and scan history<span class="badge">Early access</span></li><li>Monthly readiness summary</li><li>Email support</li></ul>
-      <button class="btn btn-primary" data-plan="small">Get started</button>
-    </div>
-    <div class="plan featured">
-      <h3>Mid-size business</h3><div class="who">Up to 50 repositories</div>
-      <div class="price">$499<small>/month</small></div>
-      <ul><li>Everything in Small business</li><li>Automatic fix pull requests<span class="badge">Early access</span></li><li>CI policy checks across teams</li><li>Priority support</li></ul>
-      <button class="btn btn-primary" data-plan="mid">Get started</button>
-    </div>
-    <div class="plan">
-      <h3>Large business</h3><div class="who">Unlimited repositories</div>
-      <div class="price">$1,499<small>/month</small></div>
-      <ul><li>Everything in Mid-size</li><li>Multiple teams and servers</li><li>Quarterly readiness report mapped to federal deadlines</li><li>Dedicated support contact</li></ul>
-      <button class="btn btn-primary" data-plan="large">Get started</button>
-    </div>
-    <div class="plan">
-      <h3>Enterprise</h3><div class="who">Regulated and large organizations</div>
-      <div class="price">Custom</div>
-      <ul><li>On-premise or air-gapped install</li><li>Single sign-on</li><li>Service-level agreement</li><li>Procurement and security paperwork</li></ul>
-      <button class="btn btn-ghost" data-plan="enterprise">Contact sales</button>
-    </div>
-    <div class="plan">
-      <h3>Readiness report</h3><div class="who">One-time, no subscription</div>
-      <div class="price">$3,000<small> one-time</small></div>
-      <ul><li>Full scan of code, keys and servers</li><li>Expert-reviewed report and fix plan</li><li>Mapped to the 2030 federal deadline</li><li>Ready to share with your customers</li></ul>
-      <button class="btn btn-primary" data-plan="report">Order a report</button>
+  <div class="stack reveal" aria-hidden="true">
+    <div class="sheet s3"></div><div class="sheet s2"></div>
+    <div class="sheet s1">
+      <div style="font-size:13px;color:var(--muted)">Readiness score</div><div class="score">31</div>
+      <div class="mini"><div><b style="color:#ff8fa3">2</b>critical</div><div><b style="color:#fdba74">11</b>high</div><div><b style="color:#fcd34d">17</b>medium</div><div><b style="color:var(--green)">1</b>safe</div></div>
+      <div class="row"><span><span class="pill crit">critical</span>RSA-1024</span><span style="color:var(--muted)">src/legacy/keys.py:41</span></div>
+      <div class="row"><span><span class="pill high">high</span>ECDH, no ML-KEM</span><span style="color:var(--muted)">api.example.com:443</span></div>
+      <div class="row"><span><span class="pill high">high</span>RSA key pair</span><span style="color:var(--muted)">auth/token.ts:18</span></div>
+      <div class="row"><span><span class="pill med">medium</span>ECDSA signature</span><span style="color:var(--muted)">signer/Sign.java:22</span></div>
+      <div class="row"><span><span class="pill med">medium</span>SHA-1 hash</span><span style="color:var(--muted)">utils/hash.go:9</span></div>
     </div>
   </div>
-  <div class="paynote">After payment, your account is set up and ready within 24 hours, and we email your access details. Prices are in US dollars. Larger estates may need a custom quote for the readiness report.</div>
 </div></section>
 
-<section id="faq"><div class="wrap faq">
-  <h2>Questions</h2>
-  <details><summary>Does my code leave my machine?</summary><p>No. The scanner runs locally and writes its reports to your own folder. Paid dashboards receive scan results only, never your source code.</p></details>
-  <details><summary>Is a SCEN report a compliance certificate?</summary><p>No. It is the inventory and fix plan that compliance work starts from. The readiness report maps findings to the federal deadlines so your team and customers can see where you stand.</p></details>
-  <details><summary>Which quantum-safe standards does SCEN recommend?</summary><p>NIST's FIPS 203 (ML-KEM) for key exchange, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for signatures, with hybrid modes such as X25519MLKEM768 during the transition.</p></details>
-  <details><summary>Who builds SCEN?</summary><p>BuildON Inc, a US software company. The scanner is open source under the MIT licence, so anyone can inspect exactly what it does.</p></details>
+<section id="pricing"><div class="wrap">
+  <div class="kicker reveal">Pricing</div>
+  <h2 class="reveal">Plans for every <span class="grad">size of business</span></h2>
+  <p class="sub reveal">Start free. Upgrade when you need history, automation and a report you can hand to your federal customer.</p>
+  <div class="plans scene">
+    <div class="card3d tilt plan reveal">
+      <h3 class="lift">Free</h3><div class="who lift">Developers and open-source projects</div>
+      <div class="price lift2">$0</div>
+      <ul class="lift"><li>Open-source scanner</li><li>HTML report and CycloneDX CBOM</li><li>GitHub Action for CI</li><li>Community support on GitHub</li></ul>
+      <a class="btn btn-ghost lift" href="https://github.com/Julibal/scen">Get it on GitHub</a>
+    </div>
+    <div class="card3d tilt plan reveal">
+      <h3 class="lift">Small business</h3><div class="who lift">Up to 10 repositories</div>
+      <div class="price lift2">$199<small>/month</small></div>
+      <ul class="lift"><li>Everything in Free</li><li>Hosted dashboard and scan history<span class="badge">Early access</span></li><li>Monthly readiness summary</li><li>Email support</li></ul>
+      <button class="btn btn-primary lift" data-plan="small">Get started</button>
+    </div>
+    <div class="card3d tilt plan featured reveal">
+      <span class="tag">Most popular</span>
+      <h3 class="lift">Mid-size business</h3><div class="who lift">Up to 50 repositories</div>
+      <div class="price lift2">$499<small>/month</small></div>
+      <ul class="lift"><li>Everything in Small business</li><li>Automatic fix pull requests<span class="badge">Early access</span></li><li>CI policy checks across teams</li><li>Priority support</li></ul>
+      <button class="btn btn-primary lift" data-plan="mid">Get started</button>
+    </div>
+    <div class="card3d tilt plan reveal">
+      <h3 class="lift">Large business</h3><div class="who lift">Unlimited repositories</div>
+      <div class="price lift2">$1,499<small>/month</small></div>
+      <ul class="lift"><li>Everything in Mid-size</li><li>Multiple teams and servers</li><li>Quarterly readiness report mapped to federal deadlines</li><li>Dedicated support contact</li></ul>
+      <button class="btn btn-primary lift" data-plan="large">Get started</button>
+    </div>
+    <div class="card3d tilt plan reveal">
+      <h3 class="lift">Enterprise</h3><div class="who lift">Regulated and large organizations</div>
+      <div class="price lift2">Custom</div>
+      <ul class="lift"><li>On-premise or air-gapped install</li><li>Single sign-on</li><li>Service-level agreement</li><li>Procurement and security paperwork</li></ul>
+      <button class="btn btn-ghost lift" data-plan="enterprise">Contact sales</button>
+    </div>
+    <div class="card3d tilt plan reveal">
+      <h3 class="lift">Readiness report</h3><div class="who lift">One-time, no subscription</div>
+      <div class="price lift2">$3,000<small> one-time</small></div>
+      <ul class="lift"><li>Full scan of code, keys and servers</li><li>Expert-reviewed report and fix plan</li><li>Mapped to the 2030 federal deadline</li><li>Ready to share with your customers</li></ul>
+      <button class="btn btn-primary lift" data-plan="report">Order a report</button>
+    </div>
+  </div>
+  <div class="paynote reveal">After payment, your account is set up and ready within 24 hours, and we email your access details. Prices are in US dollars. Larger estates may need a custom quote for the readiness report.</div>
+</div></section>
+
+<section id="faq" style="padding-top:40px"><div class="wrap faq">
+  <div class="kicker reveal">FAQ</div>
+  <h2 class="reveal">Questions</h2>
+  <details class="reveal"><summary>Does my code leave my machine?</summary><p>No. The scanner runs locally and writes its reports to your own folder. Paid dashboards receive scan results only, never your source code.</p></details>
+  <details class="reveal"><summary>Is a SCEN report a compliance certificate?</summary><p>No. It is the inventory and fix plan that compliance work starts from. The readiness report maps findings to the federal deadlines so your team and customers can see where you stand.</p></details>
+  <details class="reveal"><summary>Which quantum-safe standards does SCEN recommend?</summary><p>NIST's FIPS 203 (ML-KEM) for key exchange, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for signatures, with hybrid modes such as X25519MLKEM768 during the transition.</p></details>
+  <details class="reveal"><summary>Who builds SCEN?</summary><p>BuildON Inc, a US software company. The scanner is open source under the MIT licence, so anyone can inspect exactly what it does.</p></details>
 </div></section>
 
 <footer><div class="wrap">
-  <div><b style="color:var(--ink)">SCEN</b> by BuildON Inc &middot; <a href="https://www.buildonhq.org">buildonhq.org</a></div>
+  <div><b style="color:#fff">SCEN</b> by BuildON Inc &middot; <a href="https://www.buildonhq.org">buildonhq.org</a></div>
   <div><a href="mailto:julius@buildonhq.org">julius@buildonhq.org</a> &middot; <a href="https://github.com/Julibal/scen">GitHub</a></div>
 </div></footer>
 
 <script>
 // Paste the JustXend checkout link for each plan here. Empty links fall back to an email.
-const CHECKOUT = {
-  small: "",
-  mid: "",
-  large: "",
-  report: "",
-  enterprise: ""
-};
-const PLAN_NAMES = {small: "Small business", mid: "Mid-size business", large: "Large business", report: "Readiness report", enterprise: "Enterprise"};
+const CHECKOUT = { small: "", mid: "", large: "", report: "", enterprise: "" };
+const PLAN_NAMES = {small:"Small business", mid:"Mid-size business", large:"Large business", report:"Readiness report", enterprise:"Enterprise"};
 document.querySelectorAll("[data-plan]").forEach(function (b) {
   b.addEventListener("click", function () {
-    var plan = b.getAttribute("data-plan");
-    var url = CHECKOUT[plan];
+    var plan = b.getAttribute("data-plan"), url = CHECKOUT[plan];
     if (url) { window.location.href = url; return; }
     var subject = encodeURIComponent("SCEN " + PLAN_NAMES[plan] + " plan");
     var body = encodeURIComponent("Hello BuildON team,\n\nI would like the SCEN " + PLAN_NAMES[plan] + " plan.\n\nCompany:\nNumber of repositories:\n");
     window.location.href = "mailto:julius@buildonhq.org?subject=" + subject + "&body=" + body;
   });
 });
+
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+// Scroll reveal with a 3D tilt-in
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach(function (el, i) {
+  el.style.transitionDelay = ((i % 3) * 90) + "ms";
+  io.observe(el);
+});
+
+// 3D tilt cards that follow the pointer
+if (finePointer && !reduce) {
+  document.querySelectorAll(".tilt").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transitionDelay = "0ms";
+      card.style.transform = "rotateX(" + ((0.5 - y) * 14) + "deg) rotateY(" + ((x - 0.5) * 16) + "deg) translateZ(10px)";
+      card.style.setProperty("--mx", (x * 100) + "%"); card.style.setProperty("--my", (y * 100) + "%");
+    });
+    card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+  });
+}
+
+// Terminal that types itself when it comes into view
+var lines = [
+  ['<span class="t-p">$</span> scen scan ./payments-api --tls api.example.com', 900],
+  ['', 150],
+  ['SCEN quantum-readiness scan  |  1,284 files scanned', 350],
+  ['', 100],
+  ['  Readiness score: <span class="t-c">31/100</span>', 350],
+  ['', 100],
+  ['  <span class="t-c">CRITICAL</span>  2    <span class="t-h">HIGH</span>  11    <span class="t-m">MEDIUM</span>  17    <span class="t-g">INFO</span>  1', 400],
+  ['', 100],
+  ['  Fix first:', 200],
+  ['   - <span class="t-c">critical</span>  RSA   src/legacy/keys.py:41  <span class="t-d">(1024-bit key)</span>', 250],
+  ['   - <span class="t-h">high</span>      ECDH  api.example.com:443   <span class="t-d">(no ML-KEM)</span>', 250],
+  ['   - <span class="t-h">high</span>      RSA   services/auth/token.ts:18', 250],
+  ['', 100],
+  ['  Reports written:', 150],
+  ['   <span class="t-d">scen-report.html   scen-cbom.json   scen-findings.json</span>', 0]
+];
+var typed = document.getElementById("typed"), started = false;
+function typeAll() {
+  if (started) return; started = true;
+  if (reduce) { typed.innerHTML = lines.map(function (l) { return l[0]; }).join("\n"); return; }
+  var i = 0;
+  (function next() {
+    if (i >= lines.length) return;
+    typed.innerHTML += (i ? "\n" : "") + lines[i][0];
+    setTimeout(next, lines[i++][1]);
+  })();
+}
+new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { typeAll(); o.disconnect(); } }, { threshold: 0.3 }).observe(typed);
+</script>
+
+<script type="module">
+// The hero: a 3D lattice of cryptographic keys. A scan plane sweeps through it,
+// turning quantum-vulnerable nodes (red) into quantum-safe ones (violet to cyan).
+import * as THREE from "three";
+
+const canvas = document.getElementById("lattice");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+catch (e) { canvas.remove(); }
+
+if (renderer) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0.6, 10.5);
+  const world = new THREE.Group();
+  const group = new THREE.Group();
+  world.add(group); scene.add(world);
+
+  const small = innerWidth < 700;
+  const N = small ? 7 : 9, S = 4.2, step = S / (N - 1);
+  const count = N * N * N;
+  const pos = new Float32Array(count * 3), col = new Float32Array(count * 3), seed = new Float32Array(count);
+  const red = new THREE.Color("#ff4d6d"), violet = new THREE.Color("#8b5cf6"), cyan = new THREE.Color("#22d3ee"), white = new THREE.Color("#ffffff");
+  let k = 0;
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) {
+    pos[k * 3] = x * step - S / 2; pos[k * 3 + 1] = y * step - S / 2; pos[k * 3 + 2] = z * step - S / 2;
+    seed[k] = Math.random(); k++;
+  }
+  const idx = (x, y, z) => (x * N + y) * N + z;
+
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  pGeo.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
+  const pMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+    uniforms: { uTime: { value: 0 }, uPR: { value: Math.min(devicePixelRatio, 2) } },
+    vertexShader: `attribute float seed; varying vec3 vColor; uniform float uTime; uniform float uPR;
+      void main(){ vColor = color; vec4 mv = modelViewMatrix * vec4(position,1.0);
+      float tw = 0.75 + 0.25*sin(uTime*2.0 + seed*6.2831);
+      gl_PointSize = 34.0 * uPR * tw / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying vec3 vColor; void main(){ float d = length(gl_PointCoord - 0.5);
+      float core = smoothstep(0.18, 0.0, d); float glow = smoothstep(0.5, 0.0, d) * 0.55;
+      gl_FragColor = vec4(vColor * (core + glow), core + glow); }`
+  });
+  group.add(new THREE.Points(pGeo, pMat));
+
+  // Lattice bonds between neighbouring nodes
+  const pairs = [];
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (let z = 0; z < N; z++) {
+    if (x < N - 1) pairs.push(idx(x, y, z), idx(x + 1, y, z));
+    if (y < N - 1) pairs.push(idx(x, y, z), idx(x, y + 1, z));
+    if (z < N - 1) pairs.push(idx(x, y, z), idx(x, y, z + 1));
+  }
+  const lPos = new Float32Array(pairs.length * 3), lCol = new Float32Array(pairs.length * 3);
+  pairs.forEach((p, i) => { lPos.set(pos.subarray(p * 3, p * 3 + 3), i * 3); });
+  const lGeo = new THREE.BufferGeometry();
+  lGeo.setAttribute("position", new THREE.BufferAttribute(lPos, 3));
+  lGeo.setAttribute("color", new THREE.BufferAttribute(lCol, 3));
+  group.add(new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+  // Outer frame
+  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(S * 1.22, S * 1.22, S * 1.22)),
+    new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.35 }));
+  group.add(frame);
+
+  // The scan plane
+  const planeSize = S * 1.22;
+  const plane = new THREE.Group();
+  plane.add(new THREE.Mesh(new THREE.PlaneGeometry(planeSize, planeSize),
+    new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.08, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })));
+  plane.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(planeSize, planeSize)),
+    new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.9 })));
+  plane.rotation.x = -Math.PI / 2;
+  group.add(plane);
+
+  // Distant star field for depth
+  const stars = new Float32Array(900 * 3);
+  for (let i = 0; i < 900; i++) { const r = 18 + Math.random() * 22, t = Math.random() * 6.283, p = Math.acos(2 * Math.random() - 1);
+    stars.set([r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.sin(t), r * Math.cos(p)], i * 3); }
+  const sGeo = new THREE.BufferGeometry(); sGeo.setAttribute("position", new THREE.BufferAttribute(stars, 3));
+  scene.add(new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0x8f8fd0, size: 0.06, transparent: true, opacity: 0.6 })));
+
+  const tmp = new THREE.Color();
+  function paint(planeY) {
+    for (let i = 0; i < count; i++) {
+      const y = pos[i * 3 + 1];
+      const s = Math.min(Math.max((planeY - y) / 0.55, 0), 1);
+      const g = (y + S / 2) / S;
+      tmp.copy(violet).lerp(cyan, g);
+      const c = red.clone().lerp(tmp, s);
+      const flash = Math.exp(-((y - planeY) ** 2) / 0.03);
+      c.lerp(white, flash * 0.85);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    }
+    pairs.forEach((p, i) => { lCol[i * 3] = col[p * 3]; lCol[i * 3 + 1] = col[p * 3 + 1]; lCol[i * 3 + 2] = col[p * 3 + 2]; });
+    pGeo.attributes.color.needsUpdate = true; lGeo.attributes.color.needsUpdate = true;
+  }
+
+  function size() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    world.position.x = w > 900 ? 2.6 : 0;
+    world.position.y = w > 900 ? 0 : 0.4;
+    world.scale.setScalar(w > 900 ? 1 : 0.8);
+  }
+  size(); addEventListener("resize", size);
+
+  let mx = 0, my = 0;
+  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+
+  const lo = -S / 2 - 0.5, hi = S / 2 + 0.5, CYCLE = 9;
+  const clock = new THREE.Clock();
+  let visible = true;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);
+
+  function frameLoop() {
+    requestAnimationFrame(frameLoop);
+    if (!visible) return;
+    const t = clock.getElapsedTime();
+    const c = (t % CYCLE) / CYCLE;
+    const planeY = c < 0.7 ? lo + (hi - lo) * (c / 0.7) : hi + 1;  // sweep, then hold fixed
+    plane.position.y = Math.min(planeY, hi);
+    plane.visible = c < 0.7;
+    paint(c > 0.97 ? lo - 1 : planeY);                                // reset to vulnerable
+    pMat.uniforms.uTime.value = t;
+    group.rotation.y = t * 0.12;
+    world.rotation.x += ((my * 0.35 + 0.18) - world.rotation.x) * 0.05;
+    world.rotation.z += ((-mx * 0.15) - world.rotation.z) * 0.05;
+    renderer.render(scene, camera);
+  }
+  if (reduce) { group.rotation.y = 0.6; world.rotation.x = 0.25; paint(0.4); plane.position.y = 0.4; renderer.render(scene, camera); }
+  else frameLoop();
+}
 </script>
 </body>
 </html>
