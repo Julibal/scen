@@ -210,8 +210,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="card3d tilt plug safe reveal">
       <h3 class="lift">Try it safely first</h3><span class="where lift">No real code, passwords or keys needed</span>
       <p class="lift">Run the demo on a fake project SCEN makes for you. Nothing of yours is read, and nothing is uploaded.</p>
-      <div class="snip lift"><button class="copy">Copy</button>pip install git+https://github.com/Julibal/scen
-scen demo</div>
+      <div class="snip lift"><button class="copy">Copy</button>python3 -m pip install --user git+https://github.com/Julibal/scen
+python3 -m scen demo</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Where you see the results</h3><span class="where lift">Three places, all yours</span>
@@ -226,8 +226,8 @@ scen demo</div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Your code</h3><span class="where lift">Plugs into: your computer's Terminal</span>
       <p class="lift">Install once, then point it at any project folder.</p>
-      <div class="snip lift"><button class="copy">Copy</button>pip install git+https://github.com/Julibal/scen
-scen scan ./my-project</div>
+      <div class="snip lift"><button class="copy">Copy</button>python3 -m pip install --user git+https://github.com/Julibal/scen
+python3 -m scen scan ./my-project</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Every code change</h3><span class="where lift">Plugs into: GitHub</span>
@@ -246,32 +246,32 @@ jobs:
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Websites, apps and APIs</h3><span class="where lift">Plugs into: the internet address</span>
       <p class="lift">Give it the address. It checks the lock your visitors connect through, from the outside.</p>
-      <div class="snip lift"><button class="copy">Copy</button>scen tls yourcompany.com
-scen tls api.yourcompany.com:443</div>
+      <div class="snip lift"><button class="copy">Copy</button>python3 -m scen tls yourcompany.com
+python3 -m scen tls api.yourcompany.com:443</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Servers and cloud machines</h3><span class="where lift">Plugs into: the server, over SSH</span>
       <p class="lift">Log in to the machine, install, and scan its settings and app folders. It finds keys, certificates and server settings.</p>
       <div class="snip lift"><button class="copy">Copy</button>ssh you@your-server
-pip install git+https://github.com/Julibal/scen
-scen scan /etc /opt/your-app --out ~/scen</div>
+python3 -m pip install --user git+https://github.com/Julibal/scen
+python3 -m scen scan /etc /opt/your-app --out ~/scen</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Devices and hardware</h3><span class="where lift">Plugs into: firmware code or device address</span>
       <p class="lift">Scan the firmware's source code folder, or a connected device by its network address.</p>
-      <div class="snip lift"><button class="copy">Copy</button>scen scan ./firmware
-scen tls 192.168.1.20:443</div>
+      <div class="snip lift"><button class="copy">Copy</button>python3 -m scen scan ./firmware
+python3 -m scen tls 192.168.1.20:443</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Your other tools</h3><span class="where lift">Plugs into: any system that reads JSON</span>
       <p class="lift">Results come out as standard files that dashboards, spreadsheets and security tools can read.</p>
-      <div class="snip lift"><button class="copy">Copy</button>scen scan . --format json
+      <div class="snip lift"><button class="copy">Copy</button>python3 -m scen scan . --format json
 <span class="cm"># writes scen-findings.json</span>
-scen scan . --format cbom
+python3 -m scen scan . --format cbom
 <span class="cm"># writes scen-cbom.json (CycloneDX)</span></div>
     </div>
   </div>
-  <p class="note reveal" style="margin-top:26px">SCEN reads source code, settings and network connections. It cannot read inside finished app files or chips. Paid plans add a hosted dashboard (early access).</p>
+  <p class="note reveal" style="margin-top:26px">Needs Python 3.8 or newer, already on most Macs and Linux machines. If the install says "externally managed environment", add <code>--break-system-packages</code> to the end of the install line. SCEN reads source code, settings and network connections. It cannot read inside finished app files or chips. Paid plans add a hosted dashboard (early access).</p>
 </div></section>
 
 <section><div class="wrap">

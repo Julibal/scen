@@ -23,8 +23,12 @@ step of every migration is an inventory of where cryptography is used. SCEN buil
 ## Install
 
 ```bash
-pip install git+https://github.com/Julibal/scen
+python3 -m pip install --user git+https://github.com/Julibal/scen
 ```
+
+On a Mac, `pip` is usually called `pip3`, so `python3 -m pip` is the safe way to type it. If the install
+says "externally managed environment", add `--break-system-packages` to the end. If your terminal then
+says `scen: command not found`, use `python3 -m scen` in place of `scen` in every command below.
 
 Or run it without installing:
 
@@ -36,7 +40,7 @@ python -m scen scan /path/to/your/project
 ## Try it safely first
 
 ```bash
-scen demo
+python3 -m scen demo
 ```
 
 This scans a small fake project that SCEN creates in a temporary folder, saves the reports in `./scen-demo`
