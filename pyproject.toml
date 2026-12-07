@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scen"
+version = "0.1.0"
+description = "Find the cryptography that quantum computers will break, and get a CycloneDX CBOM and fix plan."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "BuildON Inc", email = "julius@buildonhq.org" }]
+requires-python = ">=3.8"
+keywords = ["post-quantum", "pqc", "cbom", "cryptography", "security", "ml-kem", "cyclonedx"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security :: Cryptography",
+  "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://scen.buildonhq.org"
+Source = "https://github.com/Julibal/scen"
+
+[project.scripts]
+scen = "scen.cli:main"
+
+[tool.setuptools]
+packages = ["scen"]

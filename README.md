@@ -1,0 +1,104 @@
+# SCEN
+
+**Find the cryptography that quantum computers will break, before the deadline does.**
+
+SCEN scans your code, keys, certificates, configuration files and live servers for quantum-vulnerable
+cryptography (RSA, elliptic curves, Diffie-Hellman, DSA) and for algorithms that are already weak today
+(MD5, SHA-1, Triple DES, old TLS). In one command you get:
+
+- a **readiness score** from 0 to 100,
+- an **HTML report** that ranks what to fix first and explains how,
+- a **CycloneDX 1.6 CBOM** (cryptography bill of materials) you can hand to auditors and customers.
+
+It runs entirely on your machine. Nothing is uploaded, and it needs only Python 3.8 or newer, with no other dependencies.
+
+Built by [BuildON Inc](https://scen.buildonhq.org).
+
+## Why now
+
+A June 2026 US executive order requires federal contractors to comply with NIST's post-quantum
+cryptography standards by the end of 2030, and agencies are already filing migration plans. The first
+step of every migration is an inventory of where cryptography is used. SCEN builds that inventory.
+
+## Install
+
+```bash
+pip install git+https://github.com/Julibal/scen
+```
+
+Or run it without installing:
+
+```bash
+git clone https://github.com/Julibal/scen && cd scen
+python -m scen scan /path/to/your/project
+```
+
+## Use
+
+```bash
+scen scan .                                   # scan the current folder
+scen scan ./my-app --tls api.example.com      # also check a live server's TLS
+scen tls example.com:443                      # check servers only
+scen scan . --fail-on high                    # exit code 1 if high or critical findings exist (for CI)
+scen scan . --out reports --format cbom       # only write the CBOM, into ./reports
+```
+
+Reports are written as `scen-report.html`, `scen-cbom.json` and `scen-findings.json`.
+
+## What it detects
+
+| Where | What |
+| --- | --- |
+| Code | Python, JavaScript/TypeScript, Java/Kotlin, Go, C/C++, Rust, C#, PHP, Ruby, Swift: key generation, encryption, signatures and key exchange through the common libraries (OpenSSL, cryptography, PyCryptodome, Node crypto, Web Crypto, JCA, Go crypto, ring, dalek, .NET, CryptoKit, libsodium) |
+| Keys | PEM and DER private and public keys, OpenSSH keys, SSH public keys. A private key inside a project is always reported as critical |
+| Certificates | X.509 certificates: key algorithm and size, signature algorithm, subject, issuer, validity |
+| Configuration | nginx, Apache and other TLS cipher lists, old TLS versions, SSH algorithm settings, JWT algorithms |
+| Live servers | TLS version, cipher suite, key exchange and the server certificate |
+| Already quantum-safe | ML-KEM, ML-DSA, SLH-DSA and hybrid X25519MLKEM768 are reported as good news |
+
+## Severity
+
+| Severity | Meaning |
+| --- | --- |
+| Critical | Private keys stored in the project, or RSA keys under 2048 bits |
+| High | Quantum-vulnerable key exchange or encryption. Traffic recorded today can be decrypted later ("harvest now, decrypt later") |
+| Medium | Quantum-vulnerable signatures, and hashes that are weak today |
+| Low | Symmetric choices with a smaller quantum margin, such as AES-128 |
+| Info | Quantum-safe algorithms already in use |
+
+The readiness score is `100 / (1 + penalty / 40)`, where the penalty adds 25 per critical,
+8 per high, 4 per medium and 1 per low finding.
+
+## Use in GitHub Actions
+
+```yaml
+- uses: actions/checkout@v4
+- uses: Julibal/scen@main
+  with:
+    path: .
+    fail-on: high
+```
+
+The reports are uploaded as the `scen-results` build artifact.
+
+## Limits
+
+SCEN reads code with pattern rules, so it finds direct library calls, not every indirect use, and it cannot
+see cryptography inside compiled binaries. On TLS 1.3, current Python versions cannot read the negotiated
+key-exchange group, so SCEN tells you to confirm it in your server configuration. Treat the report as the
+start of an inventory, not a certificate of compliance.
+
+## Paid plans
+
+Teams that need a dashboard, scan history, automatic fix pull requests or a readiness report mapped to the
+federal deadlines can see plans at [scen.buildonhq.org](https://scen.buildonhq.org).
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## License
+
+MIT, copyright BuildON Inc.

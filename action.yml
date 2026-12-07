@@ -1,0 +1,28 @@
+name: "SCEN quantum-readiness scan"
+description: "Find quantum-vulnerable cryptography and write a CycloneDX CBOM and HTML report."
+branding:
+  icon: "shield"
+  color: "purple"
+inputs:
+  path:
+    description: "Folder to scan"
+    default: "."
+  fail-on:
+    description: "Fail the job at this severity or worse: critical, high, medium, low (empty = never fail)"
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        ARGS=""
+        if [ -n "${{ inputs.fail-on }}" ]; then ARGS="--fail-on ${{ inputs.fail-on }}"; fi
+        PYTHONPATH="${{ github.action_path }}" python -m scen scan "${{ inputs.path }}" --out scen-results $ARGS
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: scen-results
+        path: scen-results

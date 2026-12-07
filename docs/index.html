@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCEN: find the encryption quantum computers will break</title>
+<meta name="description" content="SCEN scans your code, keys, certificates and servers for quantum-vulnerable cryptography, ranks what to fix first and writes a CycloneDX CBOM. Free and open source, by BuildON Inc.">
+<meta property="og:title" content="SCEN: quantum-readiness scanner">
+<meta property="og:description" content="Find quantum-vulnerable cryptography before the 2030 federal deadline. Free on GitHub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b21b6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc;--accent:#5b21b6;--accent-soft:#f3e8ff;--good:#047857;--bad:#b91c1c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:.12em;font-size:20px;color:var(--ink)}.logo span{color:var(--accent)}
+.links{display:flex;gap:24px;align-items:center}.links a{color:var(--ink);font-size:15px}.links a.btn-primary{color:#fff}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--accent);cursor:pointer;transition:transform .1s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:#fff}.btn-ghost{background:#fff;color:var(--accent)}
+.btn-sm{padding:8px 14px;font-size:14px}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+header.hero{padding:80px 0 56px;background:linear-gradient(180deg,#faf5ff 0%,#fff 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.08;margin:0 0 20px;letter-spacing:-.02em}
+.lead{font-size:19px;color:#334155;margin:0 0 28px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.note{color:var(--muted);font-size:14px;margin-top:14px}
+.term{background:#0b1020;color:#e2e8f0;border-radius:14px;padding:20px 22px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;box-shadow:0 20px 50px -20px rgba(91,33,182,.45);overflow-x:auto;white-space:nowrap}
+@media(max-width:640px){.term{font-size:11.5px;padding:16px}}
+.term .p{color:#a78bfa}.term .c{color:#f87171}.term .h{color:#fb923c}.term .m{color:#facc15}.term .g{color:#34d399}.term .d{color:#94a3b8}
+section{padding:72px 0}section.alt{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.5vw,38px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:18px;margin:0 0 40px;max-width:720px}
+.deadlines{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.deadlines{grid-template-columns:1fr}}
+.dl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.dl .yr{font-size:34px;font-weight:800;color:var(--accent);line-height:1}.dl p{margin:10px 0 8px}.dl a{font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+.step:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-bottom:12px}
+.step h3{margin:0 0 8px;font-size:19px}.step p{margin:0;color:#475569}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#f1f5f9;padding:2px 6px;border-radius:6px}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.finds{grid-template-columns:1fr}}
+.find{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.find h3{margin:0 0 6px;font-size:17px}.find p{margin:0;color:#475569;font-size:15px}
+.report{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.report{grid-template-columns:1fr}}
+.report ul{padding-left:20px}.report li{margin:8px 0}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 30px -15px rgba(15,23,42,.25)}
+.shot .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#cbd5e1;display:block}
+.shot .body{padding:18px}.score{font-size:52px;font-weight:800;color:var(--bad);line-height:1}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.mini div{border:1px solid var(--line);border-radius:8px;text-align:center;padding:8px;font-size:12px;color:var(--muted)}
+.mini b{display:block;font-size:20px}
+.row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:9px 0;font-size:13px}
+.pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase}
+.crit{background:#fee2e2;color:var(--bad)}.high{background:#ffedd5;color:#c2410c}.med{background:#fef9c3;color:#a16207}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.plans{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.plans{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.plan.featured{border:2px solid var(--accent);box-shadow:0 18px 40px -22px rgba(91,33,182,.55)}
+.plan h3{margin:0;font-size:18px}.plan .who{color:var(--muted);font-size:14px;margin:4px 0 16px}
+.price{font-size:38px;font-weight:800;line-height:1}.price small{font-size:15px;font-weight:500;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}.plan li{padding:6px 0 6px 26px;position:relative;font-size:15px}
+.plan li:before{content:"";position:absolute;left:4px;top:12px;width:12px;height:7px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+.badge{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.plan .btn{text-align:center}
+.paynote{margin-top:28px;background:#fff;border:1px dashed var(--accent);border-radius:14px;padding:18px 22px;color:#334155}
+.faq{max-width:820px}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px}.faq p{color:#475569;margin:10px 0 0}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#">SC<span>EN</span></a>
+  <div class="links">
+    <a href="#how">How it works</a><a href="#report">Report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/Julibal/scen">Get it free</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Post-quantum readiness, by BuildON</span>
+    <h1>Find the encryption quantum computers will break.</h1>
+    <p class="lead">SCEN scans your code, keys, certificates and servers, ranks what to fix first, and writes the cryptography inventory your customers and auditors will ask for.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/Julibal/scen">Get it free on GitHub</a>
+      <a class="btn btn-ghost" href="#pricing">See plans</a>
+    </div>
+    <p class="note">Open source &middot; runs on your machine &middot; your code never leaves your network</p>
+  </div>
+  <div class="term" aria-label="Example terminal output">
+<span class="p">$</span> scen scan ./payments-api --tls api.example.com<br><br>
+SCEN quantum-readiness scan &nbsp;|&nbsp; 1,284 files scanned<br><br>
+&nbsp; Readiness score: <span class="c">31/100</span><br><br>
+&nbsp; <span class="c">CRITICAL</span> &nbsp;2 &nbsp;&nbsp;<span class="h">HIGH</span> &nbsp;11 &nbsp;&nbsp;<span class="m">MEDIUM</span> &nbsp;17 &nbsp;&nbsp;<span class="g">INFO</span> &nbsp;1<br><br>
+&nbsp; Fix first:<br>
+&nbsp;&nbsp; - <span class="c">critical</span> &nbsp;RSA &nbsp;src/legacy/keys.py:41 <span class="d">(1024-bit key)</span><br>
+&nbsp;&nbsp; - <span class="h">high</span> &nbsp;ECDH &nbsp;api.example.com:443 <span class="d">(no ML-KEM)</span><br>
+&nbsp;&nbsp; - <span class="h">high</span> &nbsp;RSA &nbsp;services/auth/token.ts:18<br><br>
+&nbsp; Reports written:<br>
+&nbsp;&nbsp; <span class="d">scen-report.html &nbsp;scen-cbom.json</span>
+  </div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+  <h2>The deadline is now written into law.</h2>
+  <p class="sub">Quantum computers will break RSA and elliptic-curve encryption. Governments have set dates to move off them, and the first step is knowing where they are used.</p>
+  <div class="deadlines">
+    <div class="dl"><div class="yr">2030</div><p>US federal contractors must comply with NIST's post-quantum cryptography standards, under a June 2026 executive order.</p><a href="https://www.networkworld.com/article/4190064/aggressive-federal-pqe-timeline-prompts-warnings-for-enterprises.html" rel="noopener">Source: Network World</a></div>
+    <div class="dl"><div class="yr">2031</div><p>The US government's own deadline for high-value systems, moved forward from 2035.</p><a href="https://www.sectigo.com/blog/us-government-pqc-deadline-2031-quantum-cryptography-migration" rel="noopener">Source: Sectigo</a></div>
+    <div class="dl"><div class="yr">12&ndash;24 mo</div><p>How long discovery alone takes at a large enterprise. Starting the inventory late means missing the date.</p><a href="https://www.encryptionconsulting.com/?p=92063" rel="noopener">Source: Encryption Consulting</a></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>One command. Three outputs.</h2>
+  <p class="sub">No sign-up, no upload, no dependencies beyond Python.</p>
+  <div class="steps">
+    <div class="step"><h3>Install</h3><p><code>pip install git+https://github.com/Julibal/scen</code></p></div>
+    <div class="step"><h3>Scan</h3><p><code>scen scan .</code> checks your project. Add <code>--tls yourdomain.com</code> to check a live server too.</p></div>
+    <div class="step"><h3>Fix</h3><p>Open the report, start with what's critical, and share the CycloneDX CBOM with your customers and auditors.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>What SCEN finds</h2>
+  <p class="sub">Every finding comes with why it matters and how to fix it, mapped to NIST's new standards: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).</p>
+  <div class="finds">
+    <div class="find"><h3>Code in 10 languages</h3><p>Python, JavaScript/TypeScript, Java, Go, C/C++, Rust, C#, PHP, Ruby and Swift, across the common crypto libraries.</p></div>
+    <div class="find"><h3>Keys and certificates</h3><p>RSA and elliptic-curve keys, key sizes, certificate algorithms and expiry. Private keys left in a project are flagged as critical.</p></div>
+    <div class="find"><h3>Live servers</h3><p>TLS version, cipher suite, key exchange and the server certificate, checked over the network.</p></div>
+    <div class="find"><h3>Configuration</h3><p>nginx and Apache cipher lists, old TLS versions, SSH algorithms and JWT signing algorithms.</p></div>
+    <div class="find"><h3>Weak today, not just tomorrow</h3><p>MD5, SHA-1, Triple DES, RC4 and short RSA keys that are already unsafe before any quantum computer.</p></div>
+    <div class="find"><h3>What's already safe</h3><p>ML-KEM, ML-DSA, SLH-DSA and hybrid X25519MLKEM768 are reported too, so you see your progress.</p></div>
+  </div>
+</div></section>
+
+<section id="report"><div class="wrap report">
+  <div>
+    <h2>A report your team can act on</h2>
+    <p class="sub" style="margin-bottom:16px">Not a wall of warnings. A ranked list with the reason and the fix for each item.</p>
+    <ul>
+      <li><b>Readiness score</b> from 0 to 100, so progress is easy to track.</li>
+      <li><b>Fix-first list</b> sorted by risk: private keys and data that can be harvested now come first.</li>
+      <li><b>CycloneDX 1.6 CBOM</b>, the open standard format for cryptography inventories.</li>
+      <li><b>CI-ready:</b> fail a build when new high-risk cryptography appears, with our GitHub Action.</li>
+    </ul>
+    <p><a class="btn btn-ghost" href="sample-report.html">Open a sample report</a></p>
+  </div>
+  <div class="shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+    <div style="font-size:13px;color:var(--muted)">Readiness score</div><div class="score">31</div>
+    <div class="mini"><div><b style="color:var(--bad)">2</b>critical</div><div><b style="color:#c2410c">11</b>high</div><div><b style="color:#a16207">17</b>medium</div><div><b style="color:var(--good)">1</b>safe</div></div>
+    <div class="row"><span><span class="pill crit">critical</span> RSA-1024</span><span style="color:var(--muted)">src/legacy/keys.py:41</span></div>
+    <div class="row"><span><span class="pill high">high</span> ECDH, no ML-KEM</span><span style="color:var(--muted)">api.example.com:443</span></div>
+    <div class="row"><span><span class="pill high">high</span> RSA key pair</span><span style="color:var(--muted)">auth/token.ts:18</span></div>
+    <div class="row"><span><span class="pill med">medium</span> ECDSA signature</span><span style="color:var(--muted)">signer/Sign.java:22</span></div>
+  </div></div>
+</div></section>
+
+<section id="pricing" class="alt"><div class="wrap">
+  <h2>Plans for every size of business</h2>
+  <p class="sub">Start free. Upgrade when you need history, automation and a report you can hand to your federal customer.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3><div class="who">Developers and open-source projects</div>
+      <div class="price">$0</div>
+      <ul><li>Open-source scanner</li><li>HTML report and CycloneDX CBOM</li><li>GitHub Action for CI</li><li>Community support on GitHub</li></ul>
+      <a class="btn btn-ghost" href="https://github.com/Julibal/scen">Get it on GitHub</a>
+    </div>
+    <div class="plan">
+      <h3>Small business</h3><div class="who">Up to 10 repositories</div>
+      <div class="price">$199<small>/month</small></div>
+      <ul><li>Everything in Free</li><li>Hosted dashboard and scan history<span class="badge">Early access</span></li><li>Monthly readiness summary</li><li>Email support</li></ul>
+      <button class="btn btn-primary" data-plan="small">Get started</button>
+    </div>
+    <div class="plan featured">
+      <h3>Mid-size business</h3><div class="who">Up to 50 repositories</div>
+      <div class="price">$499<small>/month</small></div>
+      <ul><li>Everything in Small business</li><li>Automatic fix pull requests<span class="badge">Early access</span></li><li>CI policy checks across teams</li><li>Priority support</li></ul>
+      <button class="btn btn-primary" data-plan="mid">Get started</button>
+    </div>
+    <div class="plan">
+      <h3>Large business</h3><div class="who">Unlimited repositories</div>
+      <div class="price">$1,499<small>/month</small></div>
+      <ul><li>Everything in Mid-size</li><li>Multiple teams and servers</li><li>Quarterly readiness report mapped to federal deadlines</li><li>Dedicated support contact</li></ul>
+      <button class="btn btn-primary" data-plan="large">Get started</button>
+    </div>
+    <div class="plan">
+      <h3>Enterprise</h3><div class="who">Regulated and large organizations</div>
+      <div class="price">Custom</div>
+      <ul><li>On-premise or air-gapped install</li><li>Single sign-on</li><li>Service-level agreement</li><li>Procurement and security paperwork</li></ul>
+      <button class="btn btn-ghost" data-plan="enterprise">Contact sales</button>
+    </div>
+    <div class="plan">
+      <h3>Readiness report</h3><div class="who">One-time, no subscription</div>
+      <div class="price">$3,000<small> one-time</small></div>
+      <ul><li>Full scan of code, keys and servers</li><li>Expert-reviewed report and fix plan</li><li>Mapped to the 2030 federal deadline</li><li>Ready to share with your customers</li></ul>
+      <button class="btn btn-primary" data-plan="report">Order a report</button>
+    </div>
+  </div>
+  <div class="paynote">After payment, your account is set up and ready within 24 hours, and we email your access details. Prices are in US dollars. Larger estates may need a custom quote for the readiness report.</div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <h2>Questions</h2>
+  <details><summary>Does my code leave my machine?</summary><p>No. The scanner runs locally and writes its reports to your own folder. Paid dashboards receive scan results only, never your source code.</p></details>
+  <details><summary>Is a SCEN report a compliance certificate?</summary><p>No. It is the inventory and fix plan that compliance work starts from. The readiness report maps findings to the federal deadlines so your team and customers can see where you stand.</p></details>
+  <details><summary>Which quantum-safe standards does SCEN recommend?</summary><p>NIST's FIPS 203 (ML-KEM) for key exchange, and FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) for signatures, with hybrid modes such as X25519MLKEM768 during the transition.</p></details>
+  <details><summary>Who builds SCEN?</summary><p>BuildON Inc, a US software company. The scanner is open source under the MIT licence, so anyone can inspect exactly what it does.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)">SCEN</b> by BuildON Inc &middot; <a href="https://www.buildonhq.org">buildonhq.org</a></div>
+  <div><a href="mailto:julius@buildonhq.org">julius@buildonhq.org</a> &middot; <a href="https://github.com/Julibal/scen">GitHub</a></div>
+</div></footer>
+
+<script>
+// Paste the JustXend checkout link for each plan here. Empty links fall back to an email.
+const CHECKOUT = {
+  small: "",
+  mid: "",
+  large: "",
+  report: "",
+  enterprise: ""
+};
+const PLAN_NAMES = {small: "Small business", mid: "Mid-size business", large: "Large business", report: "Readiness report", enterprise: "Enterprise"};
+document.querySelectorAll("[data-plan]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var plan = b.getAttribute("data-plan");
+    var url = CHECKOUT[plan];
+    if (url) { window.location.href = url; return; }
+    var subject = encodeURIComponent("SCEN " + PLAN_NAMES[plan] + " plan");
+    var body = encodeURIComponent("Hello BuildON team,\n\nI would like the SCEN " + PLAN_NAMES[plan] + " plan.\n\nCompany:\nNumber of repositories:\n");
+    window.location.href = "mailto:julius@buildonhq.org?subject=" + subject + "&body=" + body;
+  });
+});
+</script>
+</body>
+</html>

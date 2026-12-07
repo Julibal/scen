@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+scen-report.html
+scen-cbom.json
+scen-findings.json
+.DS_Store
