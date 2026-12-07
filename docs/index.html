@@ -370,7 +370,7 @@ catch (e) { canvas.remove(); }
 if (renderer) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 0.6, 10.5);
+  camera.position.set(0, 0.6, 12.5);
   const world = new THREE.Group();
   const group = new THREE.Group();
   world.add(group); scene.add(world);
@@ -397,7 +397,7 @@ if (renderer) {
     vertexShader: `attribute float seed; varying vec3 vColor; uniform float uTime; uniform float uPR;
       void main(){ vColor = color; vec4 mv = modelViewMatrix * vec4(position,1.0);
       float tw = 0.75 + 0.25*sin(uTime*2.0 + seed*6.2831);
-      gl_PointSize = 34.0 * uPR * tw / -mv.z; gl_Position = projectionMatrix * mv; }`,
+      gl_PointSize = 70.0 * uPR * tw / -mv.z; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `varying vec3 vColor; void main(){ float d = length(gl_PointCoord - 0.5);
       float core = smoothstep(0.18, 0.0, d); float glow = smoothstep(0.5, 0.0, d) * 0.55;
       gl_FragColor = vec4(vColor * (core + glow), core + glow); }`
@@ -416,7 +416,7 @@ if (renderer) {
   const lGeo = new THREE.BufferGeometry();
   lGeo.setAttribute("position", new THREE.BufferAttribute(lPos, 3));
   lGeo.setAttribute("color", new THREE.BufferAttribute(lCol, 3));
-  group.add(new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false })));
+  group.add(new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false })));
 
   // Outer frame
   const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(S * 1.22, S * 1.22, S * 1.22)),
@@ -461,9 +461,10 @@ if (renderer) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    world.position.x = w > 900 ? 2.6 : 0;
-    world.position.y = w > 900 ? 0 : 0.4;
-    world.scale.setScalar(w > 900 ? 1 : 0.8);
+    world.position.x = w > 1200 ? 3.4 : w > 900 ? 3.0 : 0;
+    world.position.y = w > 900 ? 0 : 0.6;
+    world.scale.setScalar(w > 1200 ? 0.95 : w > 900 ? 0.78 : 0.7);
+    canvas.style.opacity = w > 900 ? "1" : "0.55";
   }
   size(); addEventListener("resize", size);
 
