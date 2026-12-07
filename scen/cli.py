@@ -2,6 +2,7 @@
 
   scen scan [PATH ...] [--tls HOST[:PORT] ...] [--out DIR] [--format all|html|cbom|json] [--fail-on LEVEL]
   scen tls HOST[:PORT] [...]
+  scen demo
   scen version
 """
 
@@ -104,11 +105,19 @@ def main(argv=None):
     p_tls.add_argument("--fail-on", choices=["critical", "high", "medium", "low"])
     p_tls.add_argument("-q", "--quiet", action="store_true")
 
+    p_demo = sub.add_parser("demo", help="scan a fake sample project to see how SCEN works (reads none of your files)")
+    p_demo.add_argument("--out", default="scen-demo", help="folder for the demo reports (default: ./scen-demo)")
+    p_demo.add_argument("--no-open", action="store_true", help="do not open the report in the browser")
+
     sub.add_parser("version", help="print the version")
 
     args = parser.parse_args(argv)
     if args.command == "version":
         print(f"scen {__version__}")
+        return 0
+    if args.command == "demo":
+        from .demo import run_demo
+        run_demo(args.out, open_browser=not args.no_open)
         return 0
     if args.command == "scan":
         return _run(args.paths, args.tls, args.out, args.format, args.fail_on, args.include_vendor, args.quiet)

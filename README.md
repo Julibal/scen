@@ -33,6 +33,22 @@ git clone https://github.com/Julibal/scen && cd scen
 python -m scen scan /path/to/your/project
 ```
 
+## Try it safely first
+
+```bash
+scen demo
+```
+
+This scans a small fake project that SCEN creates in a temporary folder, saves the reports in `./scen-demo`
+and opens the report in your browser. None of your own files are read, nothing is uploaded, and SCEN never
+asks for passwords, keys or accounts.
+
+## Where the results appear
+
+- **In your Terminal:** a short summary with the score and the top items to fix.
+- **In your folder:** `scen-report.html` (open it in any browser), `scen-cbom.json` and `scen-findings.json`.
+- **On GitHub:** open the run in your repository's **Actions** tab and download the `scen-results` artifact.
+
 ## Use
 
 ```bash

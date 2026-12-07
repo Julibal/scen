@@ -116,6 +116,12 @@ class Outputs(unittest.TestCase):
         page = render_html(findings, "samples", files)
         self.assertIn("Quantum-readiness report", page)
 
+    def test_demo_reads_no_user_files(self):
+        with tempfile.TemporaryDirectory() as out:
+            from scen.demo import run_demo
+            run_demo(out, open_browser=False)
+            self.assertTrue(os.path.exists(os.path.join(out, "scen-report.html")))
+
     def test_score_bounds(self):
         self.assertEqual(readiness_score([]), 100)
 

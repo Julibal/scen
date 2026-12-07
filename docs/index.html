@@ -136,6 +136,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .hub{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:-20px 0 44px;color:var(--muted);font-size:14px}
 .hub b{color:#fff}.hub .core{padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff;font-weight:800;letter-spacing:.12em;box-shadow:0 0 40px rgba(139,92,246,.6)}
 .hub .arrow{opacity:.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+@media(max-width:780px){.grid2{grid-template-columns:1fr}}
+.safe{border-color:rgba(52,211,153,.45);background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(255,255,255,.02))}
+.safe .where{color:#a7f3d0;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35)}
+.results li{margin:8px 0;color:#d5d6ea}.results{padding-left:18px;margin:6px 0 0}
 /* floating background orbs for depth */
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:-1}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.term,.sheet{transition:none}}
@@ -201,6 +206,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <h2 class="reveal">Plug SCEN into <span class="grad">what you want to check</span></h2>
   <p class="sub reveal">Pick what you want scanned. Each card shows where SCEN plugs in and the exact thing to type.</p>
   <div class="hub reveal"><span>Your code, servers, devices</span><span class="arrow">&rarr;</span><span class="core">SCEN</span><span class="arrow">&rarr;</span><span><b>Score</b>, <b>fix list</b>, <b>inventory file</b></span></div>
+  <div class="grid2 scene">
+    <div class="card3d tilt plug safe reveal">
+      <h3 class="lift">Try it safely first</h3><span class="where lift">No real code, passwords or keys needed</span>
+      <p class="lift">Run the demo on a fake project SCEN makes for you. Nothing of yours is read, and nothing is uploaded.</p>
+      <div class="snip lift"><button class="copy">Copy</button>pip install git+https://github.com/Julibal/scen
+scen demo</div>
+    </div>
+    <div class="card3d tilt plug reveal">
+      <h3 class="lift">Where you see the results</h3><span class="where lift">Three places, all yours</span>
+      <ul class="results lift">
+        <li><b>Your Terminal:</b> a short summary with the score.</li>
+        <li><b>Your folder:</b> a report you open in your browser, plus two data files.</li>
+        <li><b>GitHub:</b> under your repository's Actions tab, ready to download.</li>
+      </ul>
+    </div>
+  </div>
   <div class="plugs scene">
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Your code</h3><span class="where lift">Plugs into: your computer's Terminal</span>
