@@ -38,6 +38,7 @@ python -m scen scan /path/to/your/project
 ```bash
 scen scan .                                   # scan the current folder
 scen scan ./my-app --tls api.example.com      # also check a live server's TLS
+scen scan /etc /opt/my-app                    # several folders at once (for servers)
 scen tls example.com:443                      # check servers only
 scen scan . --fail-on high                    # exit code 1 if high or critical findings exist (for CI)
 scen scan . --out reports --format cbom       # only write the CBOM, into ./reports

@@ -124,6 +124,18 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
 .faq details[open] summary:after{transform:rotate(45deg)}.faq p{color:#c0c1d8;margin:12px 0 0}
 footer{padding:44px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* connect */
+.plugs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:980px){.plugs{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.plugs{grid-template-columns:1fr}}
+.plug{display:flex;flex-direction:column}
+.plug .where{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:700;color:#a5f3fc;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);padding:4px 10px;border-radius:999px;margin:10px 0 12px}
+.snip{position:relative;margin-top:16px;background:#05050d;border:1px solid rgba(139,92,246,.3);border-radius:12px;padding:14px 14px 14px 16px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e4dcff;white-space:pre;overflow-x:auto}
+.snip .cm{color:#6f7194}
+.copy{position:absolute;top:8px;right:8px;font:600 11px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#d8ccff;background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.4);border-radius:8px;padding:6px 9px;cursor:pointer}
+.copy:hover{background:rgba(139,92,246,.35)}
+.hub{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:-20px 0 44px;color:var(--muted);font-size:14px}
+.hub b{color:#fff}.hub .core{padding:10px 18px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#fff;font-weight:800;letter-spacing:.12em;box-shadow:0 0 40px rgba(139,92,246,.6)}
+.hub .arrow{opacity:.6}
 /* floating background orbs for depth */
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:-1}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.term,.sheet{transition:none}}
@@ -135,7 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <nav><div class="wrap">
   <a class="logo" href="#">SC<span>EN</span></a>
   <div class="links">
-    <a href="#how">How it works</a><a href="#report">Report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a href="#how">How it works</a><a href="#connect">Connect</a><a href="#report">Report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     <a class="btn btn-primary btn-sm" href="https://github.com/Julibal/scen">Get it free</a>
   </div>
 </div></nav>
@@ -182,6 +194,63 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="termwrap reveal">
     <div class="term"><div class="bar"><i></i><i></i><i></i></div><pre id="typed"></pre></div>
   </div>
+</div></section>
+
+<section id="connect"><div class="wrap">
+  <div class="kicker reveal">Connect</div>
+  <h2 class="reveal">Plug SCEN into <span class="grad">what you want to check</span></h2>
+  <p class="sub reveal">Pick what you want scanned. Each card shows where SCEN plugs in and the exact thing to type.</p>
+  <div class="hub reveal"><span>Your code, servers, devices</span><span class="arrow">&rarr;</span><span class="core">SCEN</span><span class="arrow">&rarr;</span><span><b>Score</b>, <b>fix list</b>, <b>inventory file</b></span></div>
+  <div class="plugs scene">
+    <div class="card3d tilt plug reveal">
+      <h3 class="lift">Your code</h3><span class="where lift">Plugs into: your computer's Terminal</span>
+      <p class="lift">Install once, then point it at any project folder.</p>
+      <div class="snip lift"><button class="copy">Copy</button>pip install git+https://github.com/Julibal/scen
+scen scan ./my-project</div>
+    </div>
+    <div class="card3d tilt plug reveal">
+      <h3 class="lift">Every code change</h3><span class="where lift">Plugs into: GitHub</span>
+      <p class="lift">Add this file to your repository. Every change is checked automatically, and risky ones are stopped.</p>
+      <div class="snip lift"><button class="copy">Copy</button><span class="cm"># .github/workflows/scen.yml</span>
+on: [push, pull_request]
+jobs:
+  scen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Julibal/scen@main
+        with:
+          fail-on: high</div>
+    </div>
+    <div class="card3d tilt plug reveal">
+      <h3 class="lift">Websites, apps and APIs</h3><span class="where lift">Plugs into: the internet address</span>
+      <p class="lift">Give it the address. It checks the lock your visitors connect through, from the outside.</p>
+      <div class="snip lift"><button class="copy">Copy</button>scen tls yourcompany.com
+scen tls api.yourcompany.com:443</div>
+    </div>
+    <div class="card3d tilt plug reveal">
+      <h3 class="lift">Servers and cloud machines</h3><span class="where lift">Plugs into: the server, over SSH</span>
+      <p class="lift">Log in to the machine, install, and scan its settings and app folders. It finds keys, certificates and server settings.</p>
+      <div class="snip lift"><button class="copy">Copy</button>ssh you@your-server
+pip install git+https://github.com/Julibal/scen
+scen scan /etc /opt/your-app --out ~/scen</div>
+    </div>
+    <div class="card3d tilt plug reveal">
+      <h3 class="lift">Devices and hardware</h3><span class="where lift">Plugs into: firmware code or device address</span>
+      <p class="lift">Scan the firmware's source code folder, or a connected device by its network address.</p>
+      <div class="snip lift"><button class="copy">Copy</button>scen scan ./firmware
+scen tls 192.168.1.20:443</div>
+    </div>
+    <div class="card3d tilt plug reveal">
+      <h3 class="lift">Your other tools</h3><span class="where lift">Plugs into: any system that reads JSON</span>
+      <p class="lift">Results come out as standard files that dashboards, spreadsheets and security tools can read.</p>
+      <div class="snip lift"><button class="copy">Copy</button>scen scan . --format json
+<span class="cm"># writes scen-findings.json</span>
+scen scan . --format cbom
+<span class="cm"># writes scen-cbom.json (CycloneDX)</span></div>
+    </div>
+  </div>
+  <p class="note reveal" style="margin-top:26px">SCEN reads source code, settings and network connections. It cannot read inside finished app files or chips. Paid plans add a hosted dashboard (early access).</p>
 </div></section>
 
 <section><div class="wrap">
@@ -296,6 +365,19 @@ document.querySelectorAll("[data-plan]").forEach(function (b) {
     var subject = encodeURIComponent("SCEN " + PLAN_NAMES[plan] + " plan");
     var body = encodeURIComponent("Hello BuildON team,\n\nI would like the SCEN " + PLAN_NAMES[plan] + " plan.\n\nCompany:\nNumber of repositories:\n");
     window.location.href = "mailto:julius@buildonhq.org?subject=" + subject + "&body=" + body;
+  });
+});
+
+// Copy buttons on the code snippets
+document.querySelectorAll(".copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var box = btn.parentElement.cloneNode(true);
+    box.querySelectorAll(".copy").forEach(function (b) { b.remove(); });
+    var text = box.textContent.trim();
+    try {
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); },
+        function () { btn.textContent = "Select and copy"; });
+    } catch (e) { btn.textContent = "Select and copy"; }
   });
 });
 

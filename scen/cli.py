@@ -1,6 +1,6 @@
 """SCEN command line.
 
-  scen scan [PATH] [--tls HOST[:PORT] ...] [--out DIR] [--format all|html|cbom|json] [--fail-on LEVEL]
+  scen scan [PATH ...] [--tls HOST[:PORT] ...] [--out DIR] [--format all|html|cbom|json] [--fail-on LEVEL]
   scen tls HOST[:PORT] [...]
   scen version
 """
@@ -17,14 +17,26 @@ from .report import render_html, terminal_summary, summarize, readiness_score
 from .scanner import scan_path
 
 
-def _run(path, tls_targets, out_dir, fmt, fail_on, include_vendor, quiet):
+def _run(paths, tls_targets, out_dir, fmt, fail_on, include_vendor, quiet):
     findings, files_scanned = [], 0
-    project = os.path.basename(os.path.abspath(path)) if path else (tls_targets[0] if tls_targets else "scan")
-    if path:
+    paths = paths or []
+    if len(paths) == 1:
+        project = os.path.basename(os.path.abspath(paths[0])) or paths[0]
+    elif paths:
+        project = ", ".join(os.path.basename(os.path.abspath(p)) or p for p in paths)
+    else:
+        project = tls_targets[0] if tls_targets else "scan"
+    for path in paths:
         if not os.path.exists(path):
             print(f"scen: path not found: {path}", file=sys.stderr)
             return 2
-        findings, files_scanned = scan_path(path, include_vendor=include_vendor)
+        found, count = scan_path(path, include_vendor=include_vendor)
+        if len(paths) > 1:
+            prefix = os.path.abspath(path).rstrip("/") + "/"
+            for f in found:
+                f.location = prefix + f.location if f.source != "tls" else f.location
+        findings.extend(found)
+        files_scanned += count
 
     checked = []
     if tls_targets:
@@ -75,7 +87,8 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command")
 
     p_scan = sub.add_parser("scan", help="scan a project folder (and optionally live servers)")
-    p_scan.add_argument("path", nargs="?", default=".", help="folder or file to scan (default: current folder)")
+    p_scan.add_argument("paths", nargs="*", default=["."], metavar="PATH",
+                        help="folders or files to scan (default: current folder)")
     p_scan.add_argument("--tls", action="append", default=[], metavar="HOST[:PORT]", help="also check a live server")
     p_scan.add_argument("--out", default=".", help="folder for the reports (default: current folder)")
     p_scan.add_argument("--format", default="all", choices=["all", "html", "cbom", "json"])
@@ -98,7 +111,7 @@ def main(argv=None):
         print(f"scen {__version__}")
         return 0
     if args.command == "scan":
-        return _run(args.path, args.tls, args.out, args.format, args.fail_on, args.include_vendor, args.quiet)
+        return _run(args.paths, args.tls, args.out, args.format, args.fail_on, args.include_vendor, args.quiet)
     if args.command == "tls":
         return _run(None, args.targets, args.out, args.format, args.fail_on, False, args.quiet)
     parser.print_help()
