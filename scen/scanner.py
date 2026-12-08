@@ -47,7 +47,7 @@ class Finding:
 def _adjust(f: Finding) -> Finding:
     if f.family in ("RSA", "RSA-ENC", "RSA-SIG") and f.size and f.size < 2048:
         f.severity = "critical"
-        f.detail += f" ({f.size}-bit key is already too small today)"
+        f.detail += f"; a {f.size}-bit key is already too small today"
     return f
 
 

@@ -20,27 +20,33 @@ A June 2026 US executive order requires federal contractors to comply with NIST'
 cryptography standards by the end of 2030, and agencies are already filing migration plans. The first
 step of every migration is an inventory of where cryptography is used. SCEN builds that inventory.
 
-## Install
+## Install (one line)
+
+**Mac and Linux** (in Terminal):
 
 ```bash
-python3 -m pip install --user git+https://github.com/Julibal/scen
+curl -fsSL https://scen.buildonhq.org/install.sh | sh
 ```
 
-On a Mac, `pip` is usually called `pip3`, so `python3 -m pip` is the safe way to type it. If the install
-says "externally managed environment", add `--break-system-packages` to the end. If your terminal then
-says `scen: command not found`, use `python3 -m scen` in place of `scen` in every command below.
+**Windows** (in PowerShell):
 
-Or run it without installing:
-
-```bash
-git clone https://github.com/Julibal/scen && cd scen
-python -m scen scan /path/to/your/project
+```powershell
+irm https://scen.buildonhq.org/install.ps1 | iex
 ```
+
+The installer downloads one file into a `.scen` folder in your home folder, adds the `scen` command and
+runs a safe demo. It needs only Python 3.8 or newer: no pip, no git, no admin rights. If Python is missing,
+it tells you how to get it.
+
+**Any computer with Python:** download [scen.pyz](https://scen.buildonhq.org/scen.pyz) and run
+`python3 scen.pyz demo` (on Windows: `py scen.pyz demo`).
+
+**Developers:** `python3 -m pip install git+https://github.com/Julibal/scen`
 
 ## Try it safely first
 
 ```bash
-python3 -m scen demo
+scen demo
 ```
 
 This scans a small fake project that SCEN creates in a temporary folder, saves the reports in `./scen-demo`
@@ -118,6 +124,7 @@ federal deadlines can see plans at [scen.buildonhq.org](https://scen.buildonhq.o
 
 ```bash
 python -m unittest discover -s tests -v
+python tools/build_pyz.py        # rebuilds docs/scen.pyz after code changes
 ```
 
 ## License

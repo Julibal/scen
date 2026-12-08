@@ -6,6 +6,7 @@ HTML report in the browser.
 """
 
 import os
+import pathlib
 import shutil
 import tempfile
 import webbrowser
@@ -58,7 +59,7 @@ def run_demo(out_dir="scen-demo", open_browser=True):
     report = os.path.abspath(os.path.join(out_dir, "scen-report.html"))
     if open_browser and os.path.exists(report):
         try:
-            webbrowser.open("file://" + report)
+            webbrowser.open(pathlib.Path(report).as_uri())
         except Exception:
             pass
     print(f"Open the report any time: {report}")

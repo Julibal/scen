@@ -141,6 +141,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .safe{border-color:rgba(52,211,153,.45);background:linear-gradient(160deg,rgba(52,211,153,.12),rgba(255,255,255,.02))}
 .safe .where{color:#a7f3d0;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35)}
 .results li{margin:8px 0;color:#d5d6ea}.results{padding-left:18px;margin:6px 0 0}
+.os{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
+.os button{font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#cfd0e6;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer}
+.os button[aria-selected=true]{color:#fff;background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.5)}
+.ospanel[hidden]{display:none}.ospanel p{font-size:14px;color:#c0c1d8;margin:10px 0 0}
 /* floating background orbs for depth */
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:-1}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.term,.sheet{transition:none}}
@@ -153,7 +157,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a class="logo" href="#">SC<span>EN</span></a>
   <div class="links">
     <a href="#how">How it works</a><a href="#connect">Connect</a><a href="#report">Report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-    <a class="btn btn-primary btn-sm" href="https://github.com/Julibal/scen">Get it free</a>
+    <a class="btn btn-primary btn-sm" href="#start">Get it free</a>
   </div>
 </div></nav>
 
@@ -165,8 +169,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h1>Find the locks <span class="grad">quantum computers</span> will break.</h1>
       <p class="lead">Your apps protect data with encryption, which works like a digital lock. Quantum computers will open many of these locks. SCEN finds the weak ones and shows you how to fix them.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/Julibal/scen">Get it free on GitHub &rarr;</a>
-        <a class="btn btn-ghost" href="#pricing">See plans</a>
+        <a class="btn btn-primary" href="#start">Install free in one line &rarr;</a>
+        <a class="btn btn-ghost" href="https://github.com/Julibal/scen">View on GitHub</a>
       </div>
       <p class="note">Free &middot; one command &middot; your code never leaves your computer</p>
     </div>
@@ -207,11 +211,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <p class="sub reveal">Pick what you want scanned. Each card shows where SCEN plugs in and the exact thing to type.</p>
   <div class="hub reveal"><span>Your code, servers, devices</span><span class="arrow">&rarr;</span><span class="core">SCEN</span><span class="arrow">&rarr;</span><span><b>Score</b>, <b>fix list</b>, <b>inventory file</b></span></div>
   <div class="grid2 scene">
-    <div class="card3d tilt plug safe reveal">
-      <h3 class="lift">Try it safely first</h3><span class="where lift">No real code, passwords or keys needed</span>
-      <p class="lift">Run the demo on a fake project SCEN makes for you. Nothing of yours is read, and nothing is uploaded.</p>
-      <div class="snip lift"><button class="copy">Copy</button>python3 -m pip install --user git+https://github.com/Julibal/scen
-python3 -m scen demo</div>
+    <div class="card3d tilt plug safe reveal" id="start">
+      <h3 class="lift">Install and try it safely</h3><span class="where lift">One line. Runs a demo on a fake project first</span>
+      <div class="os lift" role="tablist">
+        <button role="tab" data-os="unix" aria-selected="true">Mac &amp; Linux</button>
+        <button role="tab" data-os="win" aria-selected="false">Windows</button>
+        <button role="tab" data-os="pyz" aria-selected="false">Any computer</button>
+      </div>
+      <div class="ospanel lift" data-panel="unix"><p>Open <b>Terminal</b> and paste:</p>
+        <div class="snip"><button class="copy">Copy</button>curl -fsSL https://scen.buildonhq.org/install.sh | sh</div></div>
+      <div class="ospanel lift" data-panel="win" hidden><p>Open <b>PowerShell</b> from the Start menu and paste:</p>
+        <div class="snip"><button class="copy">Copy</button>irm https://scen.buildonhq.org/install.ps1 | iex</div></div>
+      <div class="ospanel lift" data-panel="pyz" hidden><p>Download <a href="scen.pyz" download>scen.pyz</a>, then in a terminal in the same folder:</p>
+        <div class="snip"><button class="copy">Copy</button>python3 scen.pyz demo</div></div>
+      <p class="lift" style="font-size:14px;color:#c0c1d8;margin-top:12px">Nothing of yours is read, nothing is uploaded, and no passwords or keys are needed. If Python is missing, the installer tells you how to get it.</p>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Where you see the results</h3><span class="where lift">Three places, all yours</span>
@@ -225,9 +238,8 @@ python3 -m scen demo</div>
   <div class="plugs scene">
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Your code</h3><span class="where lift">Plugs into: your computer's Terminal</span>
-      <p class="lift">Install once, then point it at any project folder.</p>
-      <div class="snip lift"><button class="copy">Copy</button>python3 -m pip install --user git+https://github.com/Julibal/scen
-python3 -m scen scan ./my-project</div>
+      <p class="lift">After installing, point it at any project folder.</p>
+      <div class="snip lift"><button class="copy">Copy</button>scen scan ./my-project</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Every code change</h3><span class="where lift">Plugs into: GitHub</span>
@@ -246,32 +258,32 @@ jobs:
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Websites, apps and APIs</h3><span class="where lift">Plugs into: the internet address</span>
       <p class="lift">Give it the address. It checks the lock your visitors connect through, from the outside.</p>
-      <div class="snip lift"><button class="copy">Copy</button>python3 -m scen tls yourcompany.com
-python3 -m scen tls api.yourcompany.com:443</div>
+      <div class="snip lift"><button class="copy">Copy</button>scen tls yourcompany.com
+scen tls api.yourcompany.com:443</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Servers and cloud machines</h3><span class="where lift">Plugs into: the server, over SSH</span>
       <p class="lift">Log in to the machine, install, and scan its settings and app folders. It finds keys, certificates and server settings.</p>
       <div class="snip lift"><button class="copy">Copy</button>ssh you@your-server
-python3 -m pip install --user git+https://github.com/Julibal/scen
-python3 -m scen scan /etc /opt/your-app --out ~/scen</div>
+curl -fsSL https://scen.buildonhq.org/install.sh | sh
+scen scan /etc /opt/your-app --out ~/scen</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Devices and hardware</h3><span class="where lift">Plugs into: firmware code or device address</span>
       <p class="lift">Scan the firmware's source code folder, or a connected device by its network address.</p>
-      <div class="snip lift"><button class="copy">Copy</button>python3 -m scen scan ./firmware
-python3 -m scen tls 192.168.1.20:443</div>
+      <div class="snip lift"><button class="copy">Copy</button>scen scan ./firmware
+scen tls 192.168.1.20:443</div>
     </div>
     <div class="card3d tilt plug reveal">
       <h3 class="lift">Your other tools</h3><span class="where lift">Plugs into: any system that reads JSON</span>
       <p class="lift">Results come out as standard files that dashboards, spreadsheets and security tools can read.</p>
-      <div class="snip lift"><button class="copy">Copy</button>python3 -m scen scan . --format json
+      <div class="snip lift"><button class="copy">Copy</button>scen scan . --format json
 <span class="cm"># writes scen-findings.json</span>
-python3 -m scen scan . --format cbom
+scen scan . --format cbom
 <span class="cm"># writes scen-cbom.json (CycloneDX)</span></div>
     </div>
   </div>
-  <p class="note reveal" style="margin-top:26px">Needs Python 3.8 or newer, already on most Macs and Linux machines. If the install says "externally managed environment", add <code>--break-system-packages</code> to the end of the install line. SCEN reads source code, settings and network connections. It cannot read inside finished app files or chips. Paid plans add a hosted dashboard (early access).</p>
+  <p class="note reveal" style="margin-top:26px">Works on Mac, Linux and Windows with Python 3.8 or newer. SCEN reads source code, settings and network connections. It cannot read inside finished app files or chips. Paid plans add a hosted dashboard (early access).</p>
 </div></section>
 
 <section><div class="wrap">
@@ -388,6 +400,17 @@ document.querySelectorAll("[data-plan]").forEach(function (b) {
     window.location.href = "mailto:julius@buildonhq.org?subject=" + subject + "&body=" + body;
   });
 });
+
+// Install tabs: pick the visitor's system automatically
+(function () {
+  var tabs = document.querySelectorAll(".os button"), panels = document.querySelectorAll(".ospanel");
+  function show(os) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-os") === os ? "true" : "false"); });
+    panels.forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== os; });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-os")); }); });
+  if (/Windows/i.test(navigator.userAgent)) show("win");
+})();
 
 // Copy buttons on the code snippets
 document.querySelectorAll(".copy").forEach(function (btn) {

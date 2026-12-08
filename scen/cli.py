@@ -84,6 +84,8 @@ def _run(paths, tls_targets, out_dir, fmt, fail_on, include_vendor, quiet):
 
 
 def main(argv=None):
+    if os.name == "nt":
+        os.system("")  # turns on colour codes in older Windows terminals
     parser = argparse.ArgumentParser(prog="scen", description="Find the cryptography that quantum computers will break.")
     sub = parser.add_subparsers(dest="command")
 
